@@ -5,7 +5,7 @@
   "sideEffects": [
     "*.css"
   ],
-  "description": "Everyday Calculators: free browser-only tools (dailycalc.netlify.app)",
+  "description": "Everyday Calculators: free browser-only tools (toolvanta-dailycalc.netlify.app)",
   "scripts": {
     "dev": "next dev -p 4203",
     "build": "next build && node scripts/fix-export.mjs",

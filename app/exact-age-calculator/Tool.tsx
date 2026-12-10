@@ -45,7 +45,7 @@ function buildShareCardSvg(name: string, dob: string, onDate: string, ageText: s
   <rect x="402" y="200" width="350" height="110" rx="14" fill="#1e1e1e" stroke="#333"/>
   <text x="426" y="238" fill="#a3a39c" font-family="system-ui, sans-serif" font-size="14" font-weight="700">NEXT BIRTHDAY</text>
   <text x="426" y="282" fill="#f5f5f2" font-family="system-ui, sans-serif" font-size="24" font-weight="700">${esc(nextBday)}</text>
-  <text x="48" y="374" fill="#a3a39c" font-family="system-ui, sans-serif" font-size="14">Generated locally in your browser · dailycalc.netlify.app</text>
+  <text x="48" y="374" fill="#a3a39c" font-family="system-ui, sans-serif" font-size="14">Generated locally in your browser · toolvanta-dailycalc.netlify.app</text>
 </svg>`;
 }
 

@@ -7,7 +7,7 @@ export const site: SiteConfig = {
   tagline: "Exact everyday answers in one screen, with the working shown",
   description:
     "Quick everyday calculators for age, working days, Hijri dates, units, sizes and percentages. Clear working shown and nothing leaves your device. Free.",
-  url: "https://dailycalc.netlify.app",
+  url: "https://toolvanta-dailycalc.netlify.app",
   theme: { accent: "#FB7185" },
   layout: "stacked",
   navGroups: [

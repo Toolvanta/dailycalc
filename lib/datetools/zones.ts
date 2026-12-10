@@ -523,7 +523,7 @@ export function buildIcsEvent({
   nowMs?: number;
 }): string {
   const endUtcMs = startUtcMs + Math.max(1, durationMinutes) * 60_000;
-  const safeUid = uid ?? `dailycalc-${startUtcMs}@dailycalc.netlify.app`;
+  const safeUid = uid ?? `dailycalc-${startUtcMs}@toolvanta-dailycalc.netlify.app`;
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",

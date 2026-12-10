@@ -1,4 +1,4 @@
-# Everyday Calculators (dailycalc.netlify.app)
+# Everyday Calculators (toolvanta-dailycalc.netlify.app)
 
 Everyday Calculators is a set of small, fast calculators for the questions people ask every day: how old am I exactly, how many working days until the deadline, how many kilograms is 3 maund, what is 18% off 4,500. It is for anyone with a phone and a quick question, with extra care for Pakistani users (Hijri dates, maund and tola, Pakistan public holidays). This README is the build prompt: an AI agent handed only this file must be able to finish the site to a high standard.
 
@@ -7,9 +7,9 @@ Everyday Calculators is a set of small, fast calculators for the questions peopl
 | Item | Value |
 |---|---|
 | Folder | `.` (repo root) |
-| Live URL | https://dailycalc.netlify.app |
+| Live URL | https://toolvanta-dailycalc.netlify.app |
 | Category | F. Everyday, Student & Urdu |
-| Sister projects | Student Tools (studentkit.netlify.app), Urdu Tools (urdukit.netlify.app), Travel and Umrah (tripkit.netlify.app) |
+| Sister projects | Student Tools (toolvanta-studentkit.netlify.app), Urdu Tools (urdukit.netlify.app), Travel and Umrah (toolvanta-tripkit.netlify.app) |
 | Local dev port | 4203 (`npm run dev`, http://localhost:4203) |
 | Tools ready | 11 of 16 finished, 5 coming soon |
 | Audience 1: everyday adults | Someone checking their exact age for a CNIC renewal or a job advert, counting days to a wedding, or working out a discount at a shop counter. Uses a phone, one hand, often on mobile data. |
@@ -20,7 +20,7 @@ Everyday Calculators is a set of small, fast calculators for the questions peopl
 
 ## 2. Prompt for the AI agent
 
-You are building Everyday Calculators, a static Next.js site at dailycalc.netlify.app with 16 small calculators for daily questions: dates and ages, time sums, units and sizes, percentages, speed and pace, and a few planners. Eleven tools already work. Your job is to finish the remaining five, raise the eleven finished ones to best in class, and wrap the whole site in its own identity, eleven languages and complete SEO.
+You are building Everyday Calculators, a static Next.js site at toolvanta-dailycalc.netlify.app with 16 small calculators for daily questions: dates and ages, time sums, units and sizes, percentages, speed and pace, and a few planners. Eleven tools already work. Your job is to finish the remaining five, raise the eleven finished ones to best in class, and wrap the whole site in its own identity, eleven languages and complete SEO.
 
 Your users are ordinary people with a single question and little patience. A mother in Multan checking her baby's age in weeks. An HR clerk in Lahore counting working days with Pakistan holidays. A shopper in Karachi converting a UK shoe size. They arrive from a search result on a mid-range Android phone, often in Urdu or Roman Urdu, and leave the moment the answer is unclear. Every tool must give a correct answer on first load with a sensible example already filled in, then show the working in plain words.
 
@@ -798,4 +798,4 @@ Titles are 60 characters or fewer and descriptions 140 to 160 characters; the nu
 - [ ] Lighthouse 95+ in all categories on home and three tool routes.
 - [ ] About, contact, privacy, cookie policy, terms, disclaimer and sponsors pages live; sponsor list on every tool page.
 - [ ] Two blog posts published with verified facts.
-- [ ] Deployed to https://dailycalc.netlify.app and checked by hand on a phone.
+- [ ] Deployed to https://toolvanta-dailycalc.netlify.app and checked by hand on a phone.

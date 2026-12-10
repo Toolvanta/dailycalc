@@ -53,7 +53,7 @@ export async function downloadCountdownCard(data: CardData, size: "square" | "st
   }
   ctx.fillStyle = "#A3411F";
   ctx.font = `600 38px ${body}`;
-  ctx.fillText("dailycalc.netlify.app", cx, h - 80);
+  ctx.fillText("toolvanta-dailycalc.netlify.app", cx, h - 80);
 
   const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, "image/png"));
   if (!blob) return;
