@@ -4,12 +4,48 @@ import type { SiteConfig } from "#shared/seo";
 // Set ready: true on a tool once it is built; only ready tools go in the menu and sitemap.
 export const site: SiteConfig = {
   name: "Everyday Calculators",
-  tagline: "Free Everyday Calculators tools that run in your browser",
-  description: "Everyday Calculators for everyone, daily quick answers: Event countdown, Exact age calculator, Days between dates, Hours and minutes calculator, Local units converter, Clothing size converter, Shoe size converter, Ring size finder, Tip calculator, Speed, distance, time calculator, Online stopwatch with laps, Baby age calculator, Step goal planner, Percentage calculator, Hijri-Gregorian date converter, Unit converter (metric/imperial). Free tools that run in your browser — your files never leave your device.",
+  tagline: "Exact everyday answers in one screen, with the working shown",
+  description:
+    "Quick everyday calculators for age, working days, Hijri dates, units, sizes and percentages. Clear working shown and nothing leaves your device. Free.",
   url: "https://dailycalc.netlify.app",
-  theme: { accent: "#ea7ba9" },
+  theme: { accent: "#FB7185" },
+  layout: "stacked",
+  navGroups: [
+    {
+      label: "Dates and age",
+      description: "Ages, date gaps, working days, Hijri dates and countdowns.",
+      slugs: ["", "exact-age-calculator", "days-between-dates", "hours-and-minutes-calculator", "hijri-gregorian-date-converter", "baby-age-calculator"],
+    },
+    {
+      label: "Time and movement",
+      description: "Stopwatch, pace and arrival times, and a plan for more daily steps.",
+      slugs: ["online-stopwatch-with-laps", "speed-distance-time-calculator", "step-goal-planner"],
+    },
+    {
+      label: "Money and maths",
+      description: "Percentages, discounts, tips and splitting a bill.",
+      slugs: ["percentage-calculator", "tip-calculator"],
+    },
+    {
+      label: "Units and sizes",
+      description: "Metric and imperial, maund and tola, and clothes, shoe and ring sizes.",
+      slugs: ["unit-converter-metric-imperial", "local-units-converter", "clothing-size-converter", "shoe-size-converter", "ring-size-finder"],
+    },
+  ],
   tools: [
-    { slug: "", name: "Event countdown", description: "Event countdown — Custom countdowns. Free, private and works in your browser; nothing is uploaded." },
+    {
+      slug: "",
+      name: "Event countdown",
+      title: "Countdown to Any Date - Everyday Calculators",
+      h1: "Countdown to Any Date",
+      intro: "Pick a date and see the days, hours and minutes left, ticking live. Save several events and share a link or a picture card.",
+      description:
+        "Make a live countdown to any date and time in your time zone. Share it, save several events, add to calendar or download a card. Free and private.",
+      keywords: ["countdown timer to date", "days until", "event countdown", "wedding countdown", "eid countdown"],
+      related: ["days-between-dates", "hijri-gregorian-date-converter", "exact-age-calculator"],
+      lastModified: "2026-12-10",
+      ready: true,
+    },
     {
       slug: "exact-age-calculator",
       name: "Exact age calculator",

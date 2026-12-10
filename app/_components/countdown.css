@@ -1,0 +1,124 @@
+.cd-face {
+  text-align: center;
+}
+.cd-name {
+  margin: 0;
+  font-family: var(--tk-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.cd-est {
+  display: block;
+  font-family: var(--tk-body);
+  font-size: 0.85rem;
+  color: var(--tk-warning);
+}
+.cd-digits {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 12px 0;
+  direction: ltr;
+}
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+}
+.cd-num {
+  font-family: var(--tk-display);
+  font-size: clamp(2.6rem, 12vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.cd-unit small {
+  color: var(--tk-muted);
+  font-weight: 600;
+}
+.cd-today {
+  margin: 12px 0;
+  font-family: var(--tk-display);
+  font-size: clamp(2.6rem, 12vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+}
+.cd-skeleton {
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+  color: var(--tk-muted);
+}
+.cd-progress {
+  height: 8px;
+  margin: 12px 0;
+  border-radius: 999px;
+  background: var(--tk-surface-2);
+  overflow: hidden;
+}
+.cd-progress span {
+  display: block;
+  height: 100%;
+  background: var(--tk-accent-2);
+}
+.cd-list {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.cd-list li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--tk-border);
+}
+.cd-list li.is-active .cd-pick strong {
+  text-decoration: underline;
+  text-decoration-color: var(--tk-brand);
+  text-decoration-thickness: 3px;
+}
+.cd-pick {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.cd-pick span {
+  color: var(--tk-muted);
+  font-size: 0.9rem;
+}
+.cd-hijri-btn {
+  align-self: end;
+}
+.cd-snack {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline: 16px;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--tk-ink);
+  color: var(--tk-ink-text);
+}
+@media print {
+  .cd-face {
+    break-after: page;
+  }
+}

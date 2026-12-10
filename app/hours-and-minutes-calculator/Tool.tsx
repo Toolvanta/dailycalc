@@ -54,7 +54,7 @@ export function Tool() {
   const clientToday = useClientTodayYmd("2026-12-02");
   const { zones, localZone } = useClientZones();
 
-  const history = useHistory<HistoryItem>("dt-add-sub-history", 12);
+  const history = useHistory<HistoryItem>("dailycalc:hours:history", 12);
 
   const [urlState, setUrlState] = useUrlState({
     d: "",

@@ -34,9 +34,9 @@ import { useClientTodayYmd } from "../_components/client-hooks";
 export function Tool() {
   const clientToday = useClientTodayYmd("2026-12-02");
 
-  const [savedWeekend, setSavedWeekend] = useLocalState<number[]>("dt-wd-weekend", [...WEEKENDS["sat-sun"]]);
-  const [savedHalfDays, setSavedHalfDays] = useLocalState<number[]>("dt-wd-halfdays", []);
-  const [savedHolidays, setSavedHolidays] = useLocalState<string>("dt-wd-holidays", "");
+  const [savedWeekend, setSavedWeekend] = useLocalState<number[]>("dailycalc:days:weekend", [...WEEKENDS["sat-sun"]]);
+  const [savedHalfDays, setSavedHalfDays] = useLocalState<number[]>("dailycalc:days:halfdays", []);
+  const [savedHolidays, setSavedHolidays] = useLocalState<string>("dailycalc:days:holidays", "");
 
   const [urlState, setUrlState] = useUrlState({
     s: "",

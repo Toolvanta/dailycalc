@@ -75,8 +75,8 @@ export function Tool() {
     time: "",
     start: "",
   });
-  const [prefs, setPrefs] = useLocalState<SdtPrefs>("unit-swap:sdt:prefs:v1", DEFAULT_PREFS);
-  const history = useHistory<SavedTrip>("unit-swap:sdt:history:v1", 12);
+  const [prefs, setPrefs] = useLocalState<SdtPrefs>("dailycalc:sdt:prefs", DEFAULT_PREFS);
+  const history = useHistory<SavedTrip>("dailycalc:sdt:history", 12);
 
   const [splitUnit, setSplitUnit] = useState<"km" | "mi">("km");
   const [riegelExp, setRiegelExp] = useState("1.06");

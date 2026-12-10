@@ -88,9 +88,9 @@ export function Tool() {
   const { copy, copied } = useClipboard();
 
   const [urlState, setUrlState] = useUrlState({ cat: "", from: "", to: "", v: "", p: "" });
-  const [prefs, setPrefs] = useLocalState<Prefs>("unit-swap:all-units:prefs:v1", DEFAULT_PREFS);
-  const [pins, setPins] = useLocalState<PinnedPair[]>("unit-swap:all-units:pins:v1", STARTER_PINS);
-  const history = useHistory<SavedConversion>("unit-swap:all-units:history:v1", 15);
+  const [prefs, setPrefs] = useLocalState<Prefs>("dailycalc:units:prefs", DEFAULT_PREFS);
+  const [pins, setPins] = useLocalState<PinnedPair[]>("dailycalc:units:pins", STARTER_PINS);
+  const history = useHistory<SavedConversion>("dailycalc:units:history", 15);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [editSide, setEditSide] = useState<"from" | "to">("from");

@@ -39,9 +39,9 @@ export function Tool() {
   const mounted = useIsClient();
   const clientToday = useClientTodayYmd("2026-12-02");
 
-  const [savedCal, setSavedCal] = useLocalState<HijriCalendarId>("dt-hijri-cal", "islamic-umalqura");
-  const [savedAdj, setSavedAdj] = useLocalState<number>("dt-hijri-adj", 0);
-  const [savedLang, setSavedLang] = useLocalState<MonthLang>("dt-hijri-lang", "en");
+  const [savedCal, setSavedCal] = useLocalState<HijriCalendarId>("dailycalc:hijri:calendar", "islamic-umalqura");
+  const [savedAdj, setSavedAdj] = useLocalState<number>("dailycalc:hijri:adjust", 0);
+  const [savedLang, setSavedLang] = useLocalState<MonthLang>("dailycalc:hijri:lang", "en");
 
   const [urlState, setUrlState] = useUrlState({
     g: "",

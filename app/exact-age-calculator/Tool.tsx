@@ -54,8 +54,8 @@ export function Tool() {
   const nowMs = useNowMs();
   const clientToday = useClientTodayYmd("2026-12-02");
 
-  const [savedDob, setSavedDob] = useLocalState<string>("dt-age-dob", "2000-01-01");
-  const [savedRule, setSavedRule] = useLocalState<Feb29Rule>("dt-age-feb29", "feb28");
+  const [savedDob, setSavedDob] = useLocalState<string>("dailycalc:age:dob", "2000-01-01");
+  const [savedRule, setSavedRule] = useLocalState<Feb29Rule>("dailycalc:age:feb29", "feb28");
 
   const [urlState, setUrlState] = useUrlState({
     b: "",

@@ -37,6 +37,8 @@ export type BlogPostMeta = {
 
 export type SiteNavGroup = {
   label: string;
+  /** One-line description shown on the home page. */
+  description?: string;
   slugs: string[];
 };
 
