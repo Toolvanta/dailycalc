@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "./Link.tsx";
 import { SPONSOR_SLOTS, SPONSORS } from "#shared/core";
 import { SponsorOutboundLink } from "./SponsorLink.tsx";
 

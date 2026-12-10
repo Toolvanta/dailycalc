@@ -19,7 +19,8 @@
     "#shared/core": "./shared/core/index.ts",
     "#shared/seo": "./shared/seo/index.ts",
     "#shared/ui": "./shared/ui/index.ts",
-    "#shared/ui/styles.css": "./shared/ui/styles.css"
+    "#shared/ui/styles.css": "./shared/ui/styles.css",
+    "#shared/ui/Link": "./shared/ui/Link.tsx"
   },
   "engines": {
     "node": ">=22.18"

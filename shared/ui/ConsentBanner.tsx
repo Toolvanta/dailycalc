@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "./Link.tsx";
 import Script from "next/script";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {

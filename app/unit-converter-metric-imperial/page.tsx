@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "#shared/ui/Link";
 import { pageMetadata, type Faq } from "#shared/seo";
 import { ToolPage, type Step } from "#shared/ui";
 import { site } from "../../site.config";

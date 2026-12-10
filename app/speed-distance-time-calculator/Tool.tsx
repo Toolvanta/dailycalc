@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "#shared/ui/Link";
 import { useMemo, useState } from "react";
 import {
   CopyButton,
@@ -31,10 +31,10 @@ import {
   tripFuelLitres,
   type Solve,
 } from "../../lib/unitdesk/unit-swap/sdt";
-import { category, fmt, fmtPlain, unit } from "../../lib/unitdesk/unit-swap/units";
+import { LENGTH, SPEED, fmt, fmtPlain, unit } from "../../lib/unitdesk/unit-swap/units-base";
 
-const lengths = category("length");
-const speeds = category("speed");
+const lengths = LENGTH;
+const speeds = SPEED;
 
 type SpeedInputMode = "kmh" | "mph" | "mps" | "kn" | "fps" | "pace-km" | "pace-mi";
 

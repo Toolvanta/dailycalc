@@ -1,4 +1,5 @@
 export { SiteLayout } from "./SiteLayout.tsx";
+export { Link } from "./Link.tsx";
 export { ToolPage, type Step } from "./ToolPage.tsx";
 export { SponsorList } from "./SponsorList.tsx";
 export { ConsentBanner, CookieSettingsButton } from "./ConsentBanner.tsx";
