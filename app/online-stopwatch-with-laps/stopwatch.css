@@ -1,0 +1,113 @@
+.sw.is-fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--tk-bg);
+  overflow: auto;
+}
+.sw-face {
+  text-align: center;
+}
+.sw-face-label {
+  margin: 0;
+  font-weight: 600;
+  color: var(--tk-muted);
+}
+.sw-time {
+  margin: 8px 0 16px;
+  font-family: var(--tk-display);
+  font-size: clamp(3rem, 16vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+.sw.is-fullscreen .sw-time {
+  font-size: clamp(4rem, 20vw, 12rem);
+}
+.sw-pair {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 720px) {
+  .sw-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sw-pair .sw-time {
+    font-size: clamp(2.5rem, 7vw, 4rem);
+  }
+}
+.sw-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.sw-big {
+  min-width: 120px;
+  min-height: 64px;
+  font-size: 1.15rem;
+}
+.sw-keys kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--tk-border);
+  border-radius: 6px;
+  background: var(--tk-surface);
+  font: inherit;
+  font-size: 0.85em;
+}
+.sw-phase {
+  margin: 0;
+  font-weight: 600;
+}
+.sw-phase.is-work {
+  color: var(--tk-accent-2);
+}
+.sw-phase.is-rest {
+  color: var(--tk-success);
+}
+.sw-done {
+  margin: 0 0 12px;
+  font-weight: 600;
+  color: var(--tk-accent-2);
+}
+.sw-laps tr.is-best th,
+.sw-laps tr.is-best td {
+  background: color-mix(in srgb, var(--tk-success) 10%, transparent);
+}
+.sw-laps tr.is-worst th,
+.sw-laps tr.is-worst td {
+  background: color-mix(in srgb, var(--tk-danger) 8%, transparent);
+}
+.sw-tag {
+  display: inline-block;
+  margin-inline-start: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sw-name {
+  width: 100%;
+  min-width: 100px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+.sw-name:hover,
+.sw-name:focus {
+  border-color: var(--tk-border);
+  background: var(--tk-surface);
+}
+@media print {
+  .sw-controls,
+  .sw-keys,
+  .tk-actions,
+  .dc-seg {
+    display: none !important;
+  }
+}

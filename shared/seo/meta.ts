@@ -9,6 +9,8 @@ export type ToolLink = {
   description: string;
   /** SEO keywords for metadata. */
   keywords?: string[];
+  /** Optional full <title> (60 characters or fewer); defaults to "name - site name". */
+  title?: string;
   /** Optional custom H1 heading (defaults to `name`). */
   h1?: string;
   /** Optional custom intro paragraph (defaults to `description`). */
@@ -174,7 +176,7 @@ export function pageMetadata(
   const tool = site.tools.find((t) => t.slug === slug);
   const sep = site.extendedPages ? " - " : " – ";
   const defaultTitle = tool && slug ? `${tool.name}${sep}${site.name}` : `${site.name}${sep}${site.tagline}`;
-  const title = opts?.title ?? defaultTitle;
+  const title = opts?.title ?? tool?.title ?? defaultTitle;
   const description = opts?.description ?? tool?.description ?? site.description;
   const locale = opts?.locale;
   const url = pageUrl(site, slug, locale);

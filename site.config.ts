@@ -83,7 +83,19 @@ export const site: SiteConfig = {
       lastModified: "2026-12-02",
       ready: true,
     },
-    { slug: "tip-calculator", name: "Tip calculator", description: "Tip calculator — Split and tip. Free, private and works in your browser; nothing is uploaded." },
+    {
+      slug: "tip-calculator",
+      name: "Tip calculator",
+      title: "Tip Calculator and Bill Splitter",
+      h1: "Tip Calculator and Bill Splitter",
+      intro: "Enter the bill, pick a tip and the number of people to see each share.",
+      description:
+        "Work out the tip, total and share per person for any bill. Tip before or after tax, round up, or split uneven orders. Free and runs in your browser.",
+      keywords: ["tip calculator", "split bill calculator", "bill splitter", "tip per person", "restaurant tip calculator"],
+      related: ["percentage-calculator", "hours-and-minutes-calculator"],
+      lastModified: "2026-12-10",
+      ready: true,
+    },
     {
       slug: "speed-distance-time-calculator",
       name: "Speed, distance, time calculator",
@@ -96,7 +108,19 @@ export const site: SiteConfig = {
       lastModified: "2026-12-02",
       ready: true,
     },
-    { slug: "online-stopwatch-with-laps", name: "Online stopwatch with laps", description: "Online stopwatch with laps — Timing. Free, private and works in your browser; nothing is uploaded." },
+    {
+      slug: "online-stopwatch-with-laps",
+      name: "Online stopwatch with laps",
+      title: "Online Stopwatch with Laps and Timer",
+      h1: "Online Stopwatch with Laps",
+      intro: "Press Start or the space bar. Record laps with L and download them as CSV.",
+      description:
+        "A full-screen online stopwatch with laps, a countdown timer and an interval timer. Keyboard shortcuts, CSV lap export and it keeps time in background tabs.",
+      keywords: ["online stopwatch", "stopwatch with laps", "lap timer", "countdown timer", "interval timer"],
+      related: ["hours-and-minutes-calculator", "speed-distance-time-calculator"],
+      lastModified: "2026-12-10",
+      ready: true,
+    },
     { slug: "baby-age-calculator", name: "Baby age calculator", description: "Baby age calculator — Weeks and months. Free, private and works in your browser; nothing is uploaded." },
     { slug: "step-goal-planner", name: "Step goal planner", description: "Step goal planner — Weekly goal. Free, private and works in your browser; nothing is uploaded." },
     {

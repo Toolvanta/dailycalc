@@ -1,0 +1,372 @@
+/*
+ * "Morning Counter": friendly coral with cream (README section 5).
+ * Tokens override the shared defaults in shared/ui/styles.css.
+ * Coral (--tk-brand) is a fill colour only; text on it uses --tk-brand-ink.
+ */
+:root {
+  --tk-brand: #fb7185;
+  --tk-brand-ink: #3a0a14;
+  --tk-brand-hover: #fc8b9b;
+  --tk-brand-soft: #ffe7e3;
+  --tk-accent-2: #a3411f;
+  --tk-bg: #fff8ee;
+  --tk-surface: #ffffff;
+  --tk-surface-2: #fff3e6;
+  --tk-text: #3a2328;
+  --tk-muted: #6e5a5e;
+  --tk-border: #eed9cc;
+  --tk-success: #1e7a4c;
+  --tk-warning: #9a5b00;
+  --tk-danger: #b42318;
+  --tk-focus: var(--tk-accent-2);
+  /* The shared sheet uses --tk-ink for dark header and hero fills; this identity is light. */
+  --tk-ink: #3a0a14;
+  --tk-ink-2: #4a1420;
+  --tk-ink-text: #fff8ee;
+  --tk-ink-muted: #f4c9c4;
+  --tk-radius: 20px;
+  --tk-radius-sm: 12px;
+  --tk-shadow: 0 2px 0 var(--tk-border);
+  --tk-shadow-lg: 0 4px 0 var(--tk-border);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tk-accent-2: #ffb38a;
+    --tk-bg: #24181a;
+    --tk-surface: #2f2124;
+    --tk-surface-2: #382729;
+    --tk-text: #fbede6;
+    --tk-muted: #cbb4ae;
+    --tk-border: #4a3438;
+    --tk-success: #6fd39b;
+    --tk-warning: #f5c04e;
+    --tk-danger: #ff8a80;
+    --tk-brand-soft: #4a2a2f;
+    --tk-ink: #1a1012;
+    --tk-ink-2: #2f2124;
+    --tk-ink-text: #fbede6;
+    --tk-ink-muted: #cbb4ae;
+    color-scheme: dark;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--tk-accent-2);
+  outline-offset: 2px;
+}
+
+a {
+  text-decoration-color: var(--tk-accent-2);
+}
+
+.tk-btn {
+  color: var(--tk-brand-ink);
+  font-weight: 600;
+  transition: transform 80ms ease;
+}
+.tk-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.tk-btn-ghost {
+  color: var(--tk-text);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ---------- cards ---------- */
+.dc-card,
+.dc-result {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid var(--tk-border);
+  border-radius: 20px;
+  background: var(--tk-surface);
+  box-shadow: 0 2px 0 var(--tk-border);
+}
+.dc-result {
+  padding-top: 24px;
+  overflow: hidden;
+}
+.dc-card-title {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+/* Sunrise result card: 6 px coral band with a half-sun at the inline start. */
+.dc-band {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 6px;
+  background: var(--tk-brand);
+}
+.dc-sun {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 16px;
+  overflow: visible;
+  transform: scaleY(-1);
+}
+.dc-sun path {
+  fill: var(--tk-brand);
+}
+.dc-sun line {
+  stroke: var(--tk-border);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 160ms ease;
+}
+.dc-sun line.is-lit {
+  stroke: var(--tk-accent-2);
+}
+
+.dc-big {
+  margin: 4px 0;
+  font-family: var(--tk-display);
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.dc-working {
+  margin: 4px 0 8px;
+  color: var(--tk-text);
+}
+.dc-fade {
+  animation: dc-rise 160ms ease-out;
+}
+@keyframes dc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.dc-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.dc-stats li {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--tk-surface-2);
+}
+.dc-stats span {
+  color: var(--tk-muted);
+  font-size: 0.875rem;
+}
+.dc-stats strong {
+  font-family: var(--tk-display);
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- segmented tabs and chips ---------- */
+.dc-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 16px;
+  padding: 4px;
+  border: 1px solid var(--tk-border);
+  border-radius: 16px;
+  background: var(--tk-surface);
+}
+.dc-seg-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--tk-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dc-seg-btn.is-active {
+  background: var(--tk-brand);
+  color: var(--tk-brand-ink);
+}
+
+.dc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.dc-chip {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--tk-border);
+  border-radius: 999px;
+  background: var(--tk-surface);
+  box-shadow: 0 2px 0 var(--tk-border);
+  color: var(--tk-text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+.dc-chip:active,
+.dc-chip[aria-pressed="true"] {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--tk-border);
+}
+.dc-chip[aria-pressed="true"] {
+  border-color: var(--tk-brand);
+  background: var(--tk-brand);
+  color: var(--tk-brand-ink);
+}
+
+/* ---------- forms ---------- */
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 16px;
+  margin: 0 0 16px;
+}
+.dc-inline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+.dc-inline legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.tk-field input,
+.tk-field select,
+.dc-input {
+  min-height: 48px;
+  border-radius: 12px;
+}
+.dc-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0;
+  min-height: 24px;
+}
+.dc-check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--tk-accent-2);
+}
+.dc-options > summary {
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dc-options-body {
+  padding-top: 8px;
+}
+.dc-note {
+  padding: 8px 12px;
+  border-inline-start: 4px solid var(--tk-warning);
+  border-radius: 8px;
+  background: var(--tk-surface-2);
+  color: var(--tk-text);
+}
+.dc-error {
+  color: var(--tk-danger);
+  font-weight: 600;
+}
+.dc-ok {
+  color: var(--tk-success);
+  font-weight: 600;
+}
+.dc-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tk-table td,
+.tk-table th {
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-stepper {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.dc-stepper input {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+.dc-stepper .tk-btn {
+  min-width: 48px;
+  padding: 0 12px;
+  font-size: 1.25rem;
+}
+.dc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px 12px;
+  align-items: end;
+  margin-bottom: 8px;
+}
+@media (max-width: 420px) {
+  .dc-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.dc-big-empty {
+  margin: 8px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .tk-topbar,
+  .tk-header,
+  .tk-toolbar,
+  .tk-footer,
+  .tk-sponsor-rail,
+  .tk-consent,
+  .dc-noprint,
+  .dc-options,
+  .dc-chips,
+  .tk-section,
+  .tk-hero .tk-chips,
+  .tk-crumbs {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .dc-card,
+  .dc-result {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

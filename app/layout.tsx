@@ -1,4 +1,5 @@
 import "#shared/ui/styles.css";
+import "./theme.css";
 import "./_components/datetools.css";
 import "./_components/unit-swap.css";
 import "./_components/calc-suite.css";
