@@ -1,0 +1,322 @@
+/* Layout-agnostic tool styles for CalcSuite using shared --tk-* tokens */
+:root {
+  --cs-curve-1: #1c7ed6;
+  --cs-curve-2: #d9480f;
+  --cs-curve-3: #2b8a3e;
+  --cs-curve-4: #862e9c;
+  --cs-curve-5: #b07200;
+  --cs-curve-6: #0b7285;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cs-curve-1: #74c0fc;
+    --cs-curve-2: #ff922b;
+    --cs-curve-3: #69db7c;
+    --cs-curve-4: #da77f2;
+    --cs-curve-5: #ffd43b;
+    --cs-curve-6: #66d9e8;
+  }
+}
+
+.cs-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.cs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cs-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cs-panel {
+  padding: 18px;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface-2);
+}
+
+.cs-panel h2,
+.cs-panel h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.cs-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scientific keypad */
+.cs-keypad {
+  display: grid;
+  gap: 8px;
+}
+
+.cs-keyrow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .cs-keyrow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cs-key {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+  color: var(--tk-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+
+.cs-key:hover {
+  border-color: var(--tk-brand);
+  background: var(--tk-brand-soft);
+}
+
+.cs-key.is-op {
+  background: var(--tk-surface-2);
+}
+
+.cs-key.is-eq {
+  background: var(--tk-brand);
+  color: var(--tk-ink);
+  border-color: var(--tk-brand);
+}
+
+.cs-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface-2);
+  font-size: 14px;
+}
+
+.cs-notebook-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-notebook-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+}
+
+/* Graphing canvas */
+.cs-graph-wrap {
+  position: relative;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.cs-graph-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  cursor: grab;
+}
+
+.cs-graph-svg:active {
+  cursor: grabbing;
+}
+
+.cs-fn-row {
+  display: grid;
+  grid-template-columns: auto 130px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface-2);
+}
+
+@media (max-width: 640px) {
+  .cs-fn-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cs-fn-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cs-fn-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+  color: var(--tk-text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.cs-fn-select {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+  color: var(--tk-text);
+  font: inherit;
+  font-weight: 600;
+}
+
+/* Percentage mini-cards */
+.cs-pct-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.cs-pct-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 18px;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface-2);
+}
+
+.cs-pct-card h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cs-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.cs-inline-input {
+  width: 96px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 2px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+  color: var(--tk-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cs-pct-bar {
+  height: 12px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--tk-border);
+  overflow: hidden;
+}
+
+.cs-pct-bar-fill {
+  height: 100%;
+  background: var(--tk-brand);
+}
+
+.cs-formula-line {
+  font-size: 13px;
+  color: var(--tk-muted);
+  overflow-wrap: anywhere;
+}
+
+.cs-big-answer {
+  font-family: var(--tk-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+/* MathML stacked fractions */
+.cs-math {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-size: 1.05em;
+  margin: 0 2px;
+}
+
+.cs-math math {
+  font-family: inherit;
+}
+
+.cs-frac-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.cs-worksheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+}
+
+.cs-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--tk-brand-soft);
+  border: 1px solid var(--tk-brand);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media print {
+  .cs-no-print {
+    display: none !important;
+  }
+}
